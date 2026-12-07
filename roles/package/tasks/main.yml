@@ -1,14 +1,12 @@
 ---
 - name: Installing packages
   ansible.builtin.package:
-    name: "{{ item }}"
-  loop: "{{ package_install }}"
+    name: "{{ package_install }}"
 
 - name: Removing packages
   ansible.builtin.package:
-    name: "{{ item }}"
+    name: "{{ package_remove }}"
     state: absent
-  loop: "{{ package_remove }}"
 
 - name: Creating facts.d directory
   ansible.builtin.file:
